@@ -39,6 +39,8 @@ class UserResource extends JsonResource
             'posts_count' => $this->whenHas('posts_count', fn (mixed $value): int => (int) $value),
             'wins_count' => $this->wins_count,
             'is_private' => $this->is_private,
+            // A display preference: dates in full rather than "14m ago".
+            'show_exact_times' => $this->show_exact_times,
             'is_admin' => $this->is_admin,
             'has_active_story' => $this->whenHas(
                 'has_active_story',
