@@ -13,7 +13,7 @@ class UpdateProfileRequest extends FormRequest
     /**
      * The profile fields a caller may write.
      *
-     * `is_private` is handled apart from these because it needs casting, and
+     * `is_private` and `show_exact_times` are handled apart from these because they need casting, and
      * the columns missing from the list — the counters, the streak, `is_admin`
      * — are missing on purpose: they are earned or granted, never declared.
      *
@@ -53,6 +53,7 @@ class UpdateProfileRequest extends FormRequest
             'bio' => ['sometimes', ...$this->bioRules()],
             'cover_gradient' => ['sometimes', ...$this->coverGradientRules()],
             'is_private' => ['sometimes', 'boolean'],
+            'show_exact_times' => ['sometimes', 'boolean'],
             'avatar' => $this->avatarRules(),
             'remove_avatar' => ['sometimes', 'boolean'],
             'cover' => $this->coverPhotoRules(),
@@ -78,7 +79,7 @@ class UpdateProfileRequest extends FormRequest
     /**
      * The profile columns to write, typed, and limited to what was sent.
      *
-     * Booleans arrive as "1" or "true" over multipart, so `is_private` is read
+     * Booleans arrive as "1" or "true" over multipart, so they are read
      * back through the request rather than taken from the validated array.
      *
      * @return array<string, mixed>
@@ -89,6 +90,10 @@ class UpdateProfileRequest extends FormRequest
 
         if ($this->has('is_private')) {
             $changes['is_private'] = $this->boolean('is_private');
+        }
+
+        if ($this->has('show_exact_times')) {
+            $changes['show_exact_times'] = $this->boolean('show_exact_times');
         }
 
         return $changes;

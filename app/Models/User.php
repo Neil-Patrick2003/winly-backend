@@ -43,6 +43,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @property int $following_count
  * @property int $wins_count
  * @property bool $is_private
+ * @property bool $show_exact_times
  * @property bool $is_admin
  * @property Carbon|null $last_active_at
  * @property string|null $two_factor_secret
@@ -53,7 +54,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @property Carbon|null $updated_at
  * @property Carbon|null $deleted_at
  */
-#[Fillable(['full_name', 'username', 'email', 'password_hash', 'bio', 'cover_gradient', 'is_private', 'is_admin', 'last_active_at'])]
+#[Fillable(['full_name', 'username', 'email', 'password_hash', 'bio', 'cover_gradient', 'is_private', 'show_exact_times', 'is_admin', 'last_active_at'])]
 #[Hidden(['password_hash', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token', 'media'])]
 class User extends Authenticatable implements HasMedia, PasskeyUser
 {
@@ -107,6 +108,7 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
         'following_count' => 0,
         'wins_count' => 0,
         'is_private' => false,
+        'show_exact_times' => false,
         'is_admin' => false,
     ];
 
@@ -147,6 +149,7 @@ class User extends Authenticatable implements HasMedia, PasskeyUser
             'following_count' => 'integer',
             'wins_count' => 'integer',
             'is_private' => 'boolean',
+            'show_exact_times' => 'boolean',
             'is_admin' => 'boolean',
             'last_active_at' => 'datetime',
             'two_factor_confirmed_at' => 'datetime',

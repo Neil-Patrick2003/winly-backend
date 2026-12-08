@@ -108,6 +108,7 @@ class ProfileResource extends JsonResource
                 fn (): ?string => $this->email_verified_at?->toIso8601String(),
             ),
             'is_admin' => $this->when($isSelf, fn (): bool => $this->is_admin),
+            'show_exact_times' => $this->when($isSelf, fn (): bool => $this->show_exact_times),
             'last_active_at' => $this->when(
                 $isSelf,
                 fn (): ?string => $this->last_active_at?->toIso8601String(),
